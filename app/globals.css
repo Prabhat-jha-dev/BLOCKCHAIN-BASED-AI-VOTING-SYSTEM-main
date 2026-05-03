@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Futuristic Dark Theme Base */
+  --background: oklch(0.12 0.02 260); /* Deep dark blue */
+  --foreground: oklch(0.95 0.02 260); /* Light blue/white */
+  
+  --card: oklch(0.15 0.03 260);
+  --card-foreground: oklch(0.95 0.02 260);
+  
+  --popover: oklch(0.15 0.03 260);
+  --popover-foreground: oklch(0.95 0.02 260);
+  
+  --primary: oklch(0.65 0.2 260); /* Neon Blue */
+  --primary-foreground: oklch(0.98 0.01 260);
+  
+  --secondary: oklch(0.2 0.05 260);
+  --secondary-foreground: oklch(0.9 0.05 260);
+  
+  --muted: oklch(0.2 0.05 260);
+  --muted-foreground: oklch(0.6 0.05 260);
+  
+  --accent: oklch(0.65 0.2 300); /* Purple accent */
+  --accent-foreground: oklch(0.98 0.01 300);
+  
+  --destructive: oklch(0.6 0.2 20); /* Neon Red */
+  --destructive-foreground: oklch(0.98 0.01 20);
+  
+  --border: oklch(0.25 0.05 260);
+  --input: oklch(0.2 0.05 260);
+  --ring: oklch(0.65 0.2 260);
+  
+  --chart-1: oklch(0.65 0.2 260);
+  --chart-2: oklch(0.65 0.2 300);
+  --chart-3: oklch(0.7 0.15 200); /* Teal */
+  --chart-4: oklch(0.6 0.2 20);
+  --chart-5: oklch(0.7 0.15 60); /* Orange/Gold */
+  
+  --radius: 0.75rem;
+  
+  --sidebar: oklch(0.15 0.03 260);
+  --sidebar-foreground: oklch(0.95 0.02 260);
+  --sidebar-primary: oklch(0.65 0.2 260);
+  --sidebar-primary-foreground: oklch(0.98 0.01 260);
+  --sidebar-accent: oklch(0.2 0.05 260);
+  --sidebar-accent-foreground: oklch(0.95 0.02 260);
+  --sidebar-border: oklch(0.25 0.05 260);
+  --sidebar-ring: oklch(0.65 0.2 260);
+}
+
+.dark {
+  /* Same as root because we want a forced dark theme globally */
+  --background: oklch(0.12 0.02 260);
+  --foreground: oklch(0.95 0.02 260);
+  --card: oklch(0.15 0.03 260);
+  --card-foreground: oklch(0.95 0.02 260);
+  --popover: oklch(0.15 0.03 260);
+  --popover-foreground: oklch(0.95 0.02 260);
+  --primary: oklch(0.65 0.2 260);
+  --primary-foreground: oklch(0.98 0.01 260);
+  --secondary: oklch(0.2 0.05 260);
+  --secondary-foreground: oklch(0.9 0.05 260);
+  --muted: oklch(0.2 0.05 260);
+  --muted-foreground: oklch(0.6 0.05 260);
+  --accent: oklch(0.65 0.2 300);
+  --accent-foreground: oklch(0.98 0.01 300);
+  --destructive: oklch(0.6 0.2 20);
+  --destructive-foreground: oklch(0.98 0.01 20);
+  --border: oklch(0.25 0.05 260);
+  --input: oklch(0.2 0.05 260);
+  --ring: oklch(0.65 0.2 260);
+  --chart-1: oklch(0.65 0.2 260);
+  --chart-2: oklch(0.65 0.2 300);
+  --chart-3: oklch(0.7 0.15 200);
+  --chart-4: oklch(0.6 0.2 20);
+  --chart-5: oklch(0.7 0.15 60);
+  --sidebar: oklch(0.15 0.03 260);
+  --sidebar-foreground: oklch(0.95 0.02 260);
+  --sidebar-primary: oklch(0.65 0.2 260);
+  --sidebar-primary-foreground: oklch(0.98 0.01 260);
+  --sidebar-accent: oklch(0.2 0.05 260);
+  --sidebar-accent-foreground: oklch(0.95 0.02 260);
+  --sidebar-border: oklch(0.25 0.05 260);
+  --sidebar-ring: oklch(0.65 0.2 260);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+}
+
+.glass-card {
+  @apply bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-lg border border-white/10 shadow-xl transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply border-white/20 bg-white/10 shadow-[0_0_20px_rgba(var(--primary),0.3)];
+}
+
+.neon-glow {
+  @apply shadow-[0_0_15px_rgba(100,149,237,0.5)] border border-blue-400/50;
+}
+
+/* Page Background Themes */
+.theme-home {
+  @apply bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900 via-[#0a0f1c] to-black;
+}
+
+.theme-login {
+  @apply bg-[conic-gradient(at_bottom_left,_var(--tw-gradient-stops))] from-indigo-900 via-[#0a0f1c] to-[#050810];
+}
+
+.theme-dashboard {
+  @apply bg-gradient-to-br from-[#0a0f1c] via-[#0d1425] to-[#121c33];
+}
+
+.theme-results {
+  @apply bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-teal-900/40 via-[#0a0f1c] to-black;
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(100, 149, 237, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(100, 149, 237, 0.8); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+
